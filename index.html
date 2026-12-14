@@ -1,0 +1,353 @@
+<!doctype html><html lang="zh-HK"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>HOKWAN07 — AI Storyteller</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fffaf0;background:#101012;font:16px Arial,"PingFang HK",sans-serif;--y:#ffda42}a,button{color:inherit;text-decoration:none;cursor:pointer;background:none;border:0;font:inherit;padding:0}a:hover,button:hover{color:var(--y)}header,nav,.row,.controls,footer{display:flex;align-items:center;gap:24px}header,footer{justify-content:space-between;padding:22px 6vw;border-bottom:1px solid #ffffff26}header{position:sticky;top:0;background:#101012f5;z-index:10}nav{font-size:14px}.logo,h1{font-family:"Arial Black",Arial,sans-serif;font-weight:1000;letter-spacing:-.045em}.logo{font-size:25px}em,small{color:var(--y);font-style:normal}.btn{display:inline-block;background:var(--y);color:#141311;padding:14px 23px;border-radius:40px;font-weight:700}.btn:hover{color:#111;background:white}section{padding:7vw;border-bottom:1px solid #ffffff26;scroll-margin-top:90px}.hero{display:grid;grid-template-columns:50% 50%;align-items:center;min-height:calc(100svh - 92px);padding-block:52px;background:radial-gradient(ellipse at 77% 40%,#593323,transparent 46%);overflow:hidden}small{font: bold 12px monospace;letter-spacing:2px}h1{font-size:10.35vw;line-height:1;margin:18px 0 10px}h2{font-size:clamp(32px,4vw,76px);letter-spacing:-.05em;margin:18px 0 32px}p{line-height:1.8;color:#c7c4c2;max-width:620px}.intro{font-size:clamp(17px,1.65vw,32px);font-weight:bold;margin-top:24px}.row{margin-top:34px}.stack{position:relative;width:min(23vw,34vh);aspect-ratio:9/16;margin:auto}.stack button{position:absolute;inset:0;transition:.4s;border-radius:12px;overflow:hidden;box-shadow:0 12px 36px #0009}.stack img,.grid img,dialog img{width:100%;height:100%;object-fit:cover;display:block}.prev{transform:translate(-47%,4%) rotate(-11deg) scale(.84);filter:brightness(.65)}.next{transform:translate(47%,4%) rotate(11deg) scale(.84);filter:brightness(.65)}.front{z-index:2;transform:rotate(3deg)}.controls{justify-content:center;margin-top:40px;font:14px monospace}.controls button,.close{border:1px solid #ffffff66;border-radius:50%;width:43px;height:43px;font-size:22px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.grid img{height:auto;aspect-ratio:9/16;border-radius:9px;margin-bottom:15px}.grid button{text-align:left;font-weight:bold}.link{display:block;border-top:1px solid #ffffff38;padding:25px 0;font-size:clamp(20px,3vw,50px);font-weight:bold;letter-spacing:-.04em}.link span{float:right;color:var(--y)}.link p{font-size:16px;font-weight:400;letter-spacing:0;margin:6px 0}.links{margin-top:50px}dialog{padding:0;border:none;background:#19191a;color:white;width:min(90vw,39vh);border-radius:12px}dialog img{height:auto}dialog::backdrop{background:#000d}.close{position:absolute;top:10px;right:10px;background:#111}dialog div{padding:18px}footer{font-size:14px}.offer{background:#1e1c19}details{margin:28px 0;cursor:pointer}
+@media(max-width:760px){header{padding:15px 5vw}nav{gap:16px}.desktop{display:none}.btn{padding:12px 17px}.hero{display:flex;flex-direction:column;gap:38px;align-items:stretch;min-height:auto;padding:40px 7vw;background:radial-gradient(ellipse at 60% 71%,#593323,transparent 48%)}h1{font-size:20vw;margin:12px 0}.stack{width:min(42vw,238px)}.row{margin-top:20px;font-size:14px}.intro{margin-top:14px}.controls{margin-top:23px}.grid{grid-template-columns:1fr 1fr;font-size:14px}section{padding-block:54px;scroll-margin-top:70px}.logo{font-size:21px}}
+</style>
+<style>
+header{background:linear-gradient(#100e0df5,transparent);border:none;padding:15px 4vw 28px;pointer-events:none}
+header>*{pointer-events:auto}
+#bar{position:absolute;left:50%;transform:translateX(-50%);gap:2px;background:#211b17ed;border:1px solid #ffffff32;backdrop-filter:blur(16px);padding:4px;border-radius:40px;box-shadow:0 4px 14px #0003;white-space:nowrap}
+#bar a{font-weight:600;padding:11px 17px;border-radius:30px;transition:background .2s,color .2s}
+#bar a:hover{background:#ffffff14;color:white}
+#bar a[aria-current]{background:#ff904e;color:#20130c}
+header #lang,.logo{text-shadow:0 1px 6px #000}
+@media(max-width:960px){
+header{padding:10px 4vw 52px}
+#bar{top:59px;font-size:clamp(12px,3.5vw,14px)}
+#bar a{padding:10px clamp(8px,2.6vw,16px)}
+.flow section{scroll-margin-top:111px}
+#stats{padding-top:134px}
+}
+</style>
+<style>
+#collab{scroll-margin-top:80px}
+#collab #stats{padding-top:clamp(54px,7vw,108px)}
+#bar a{padding-inline:14px}
+@media(max-width:960px){#collab{scroll-margin-top:113px}#bar a{padding-inline:clamp(6px,2vw,14px)}}
+@media(max-width:420px){#social .link p{font-size:clamp(14px,4vw,16px)}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style><header><a href="#" class="logo">HOKWAN<em>07</em></a>
+<nav id="bar" aria-label="主選單">
+<a href="#" data-en="Hello">首頁</a>
+<a href="#about" data-en="About">關於我</a>
+<a href="#projects" data-en="Work">作品</a>
+<a href="#social">IG</a>
+<a href="#collab" data-en="Collab">合作</a>
+<a href="#contact" data-en="Contact">聯絡</a>
+</nav><nav><button id="lang">EN</button><a class="btn" href="#collab" data-en="Let's collab ↗">合作查詢 ↗</a></nav></header>
+<style>
+body{background:#080505;--y:#ff8645}header{position:fixed;width:100%;background:linear-gradient(#090505bb,transparent);border:0;padding:26px 5vw}nav .btn{display:inline-flex;align-items:center;justify-content:center;background:#ff914b;color:#210e06;border:1px solid #ffb16e;border-radius:40px;padding:0 24px;min-height:48px;font-size:16px;font-weight:800;box-shadow:0 0 26px #ff590047}nav .btn:hover,nav .btn:focus-visible{background:#ffbf83;color:#170800;outline:2px solid #fff;outline-offset:3px}@media(max-width:760px){nav .btn{min-height:44px;padding:0 17px;font-size:15px}}.logo{font:italic bold 28px Georgia,serif;letter-spacing:-1px}
+#scene{height:210svh;padding:0}.stage{height:100svh;position:sticky;top:0;overflow:hidden;background:radial-gradient(ellipse at 50% 52%,#411306 0%,#190908 36%,#070505 75%);touch-action:pan-y}
+canvas,.grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.grain{opacity:.085;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.87' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='.95' d='M0 0h180v180H0z'/%3E%3C/svg%3E") repeat;background-size:160px}
+.words,.name,.down{position:absolute;text-align:center;width:100%;left:0}.words{top:64%;font:400 clamp(21px,2.6vw,51px)/1.7 "Songti TC","Noto Serif CJK TC",serif;letter-spacing:.12em;color:#ffedda;text-shadow:0 2px 15px #501000}.words:before{content:'01   /   THE SPARK';display:block;font:11px monospace;color:#ff9256;letter-spacing:5px;margin-bottom:15px}.name{top:47%;transform:translateY(-50%);opacity:0;pointer-events:none;text-shadow:0 1px 5px #190300,0 2px 16px #190300}.name h1{font:italic 18vw/.95 Georgia,serif;letter-spacing:-.085em;margin:0 5vw 15px 0}.name b{font:italic clamp(19px,2vw,38px) Georgia,serif}.name div{margin-top:25px;letter-spacing:2px;font:12px monospace}.down{bottom:5%;font-size:13px;letter-spacing:3px}.down:after{content:'';display:block;margin:14px auto 0;height:34px;width:1px;background:linear-gradient(#ffae76,transparent)}#pause{position:absolute;right:5vw;bottom:5%;font:16px monospace;padding:10px}.stage br{display:none}#biz,#work{padding-top:110px}#work{background:#100908}
+@media(max-width:600px){.stage br{display:block}.words{top:60%;font-size:25px}.name h1{font-size:28vw}.words:before{font-size:10px}.down:after{height:20px}header{padding-top:17px}}
+.logo,.name h1{font:900 min(10.8vw,21vh)/1 "Arial Black",Arial,sans-serif;letter-spacing:-.055em;margin:0 0 16px;color:#fff2da;white-space:nowrap}.logo{font-size:clamp(16px,4.7vw,27px);margin:0}.logo em,.name em,footer em{color:#ff792e}@media(max-width:400px){header{gap:6px}nav{gap:10px}nav .btn{padding:0 12px;font-size:14px}}
+</style>
+<style>
+body,#work{background:#100e0d;color:#f7ebd8}
+header{background:#100e0df7;padding:16px 6vw;border-bottom:1px solid #ffffff18}
+nav .btn,.btn{background:#ff874c;color:#241309;border:0;border-radius:4px;box-shadow:none;min-height:42px}
+.logo{font-style:italic}
+#scene,.stage{height:clamp(510px,68svh,840px)}
+.stage{position:relative;background:radial-gradient(ellipse at 72% 53%,#371a0d,transparent 37%),#100e0d}
+.note{position:absolute;top:50%;left:8%;width:53%;transform:translateY(-50%)}
+.stage .note br{display:block}.note h1{font:500 clamp(30px,4.35vw,90px)/1.37 "Songti TC","Noto Serif TC",serif;letter-spacing:.015em;margin:24px 0}
+.note p{font-size:clamp(16px,1.2vw,22px);margin:0;color:#e8d6c6}.note a{display:inline-block;margin-top:24px;border-bottom:1px solid #bc754b;padding-bottom:5px;color:#ffab76}
+#pause{bottom:12px;font-size:13px;color:#e6d4c4}
+#work{padding:32px 6vw 70px}.heading{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:22px}.heading h2{font:600 26px "Songti TC",serif;margin:0}.heading a{font-size:14px}
+.grid img{border-radius:1px}.grid button{font-weight:400}
+#about,#biz{padding-inline:8vw}#about h2,#biz h2,.link{font-family:Georgia,"Songti TC",serif;letter-spacing:0}
+@media(max-width:700px){
+#scene,.stage{height:620px}.stage{background:radial-gradient(ellipse at 57% 34%,#371a0d,transparent 37%)}
+html[lang=en] .note h1{font-size:26px}.note{left:7%;top:317px;transform:none;width:89%}.note h1{font-size:clamp(25px,7.8vw,39px);margin:13px 0}.note p{font-size:15px}.note a{margin-top:14px}
+#work{padding-top:22px}.heading h2{font-size:22px}.heading a{font-size:12px}
+}
+</style>
+<style>
+#scene{height:auto;padding:0;overflow:visible}#scene:after{content:"";display:block;height:90svh}
+#scene .stage{position:sticky;top:0;height:max(620px,100svh)}
+#signature{position:absolute;top:51%;width:100%;text-align:center;pointer-events:none;opacity:0;text-shadow:0 2px 14px #210b03}
+#signature strong{display:block;font:900 italic min(14vw,22vh)/1 "Arial Black",Arial,sans-serif;letter-spacing:-.065em;padding-right:2vw}
+#signature i{font:italic clamp(20px,3vw,44px) Georgia,serif}
+#advance{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:#f8ddc4;font-size:14px;white-space:nowrap}
+@media(max-height:619px){#scene .stage{top:calc(100svh - 620px)}}
+html[lang=en] .note h1{font-size:min(4.1vw,78px)}
+@media(max-width:700px){html[lang=en] .note h1{font-size:7vw}.note{top:55%}}
+#advance{display:inline-flex;align-items:center;gap:10px;pointer-events:none;color:#fff3de;font:700 17px/1.5 Arial,sans-serif;letter-spacing:.08em;bottom:max(70px,env(safe-area-inset-bottom))}@media(max-height:650px){#advance{bottom:40px}}
+
+#advance svg{width:23px;height:23px;color:#ff9957}
+@keyframes pointDown{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+@media(prefers-reduced-motion:no-preference){#advance svg{animation:pointDown 1.45s ease-in-out infinite}.stage:has(#pause[aria-label="Play motion"]) #advance svg{animation-play-state:paused}}
+</style><main id="main"><section id="scene"><div class="stage"><canvas id="fire"></canvas><div class="grain"></div>
+<div class="note"><h1><span data-en="We don’t have to go fast.">我哋未必要行得好快，</span><br><span><span data-en="Let’s just ">但至少，</span><span data-en="keep going">唔好停低</span><span data-en=".">。</span></span></h1></div>
+<div id="signature"><strong>HOKWAN<em>07</em></strong><i>One step at a time.</i><div class="choose"><a class="btn" href="#collab" data-en="Let's collab ↗">商業合作 ↗</a></div></div><div id="advance"><span data-en="Scroll down">向下滑</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l7 7 7-7M5 12l7 7 7-7"/></svg></div><button id="pause">Ⅱ</button></div></section></main>
+<script>
+(()=>{
+const c=fire,g=c.getContext('2d'),f=document.createElement('canvas'),ctx=f.getContext('2d'),W=f.width=148,H=f.height=220,im=ctx.createImageData(W,H),a=im.data;
+let w,h,p=0,t=0,last=0,wind=0,target=0,still=matchMedia('(prefers-reduced-motion: reduce)').matches,dirty=true;
+let random=Math.random,noise=Float32Array.from({length:65536},random),sparks=Array.from({length:62},()=>Array.from({length:6},random));
+function N(x,y){let i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j;u*=u*(3-2*u);v*=v*(3-2*v);let k=(i&255)+256*(j&255);return (noise[k]*(1-u)+noise[(k+1)&65535]*u)*(1-v)+(noise[(k+256)&65535]*(1-u)+noise[(k+257)&65535]*u)*v}
+function size(){w=c.clientWidth;h=c.clientHeight;let r=Math.min(devicePixelRatio,1.6);c.width=w*r;c.height=h*r;g.setTransform(r,0,0,r,0,0);dirty=true}
+const intro=scene.querySelector('.note'),sig=document.getElementById('signature'),go=document.getElementById('advance');
+const [firstLine,lastLine]=intro.querySelectorAll('h1 > span');
+function ease(x){x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)}
+let ignition=still||scrollY>0?3:0;
+if(!ignition)firstLine.style.opacity=lastLine.style.opacity=0;
+
+function update(){
+if(main.hidden||!h)return;
+p=Math.max(0,Math.min(1,(scrollY-Math.max(0,h-innerHeight))/Math.max(1,scene.offsetHeight-h)));
+let k=Math.min(1,p*2.4),q=Math.max(0,Math.min(1,(p-.37)*2.1));
+intro.style.opacity=1-k;intro.style.translate='0 '+(-45*k)+'px';intro.inert=k>=.96;
+sig.inert=q<.6;sig.style.opacity=q;sig.style.transform='translateY(-50%) translateY('+((1-q)*50)+'px)';
+const hint=go.firstElementChild;hint.dataset.zh=p>.84?'繼續向下滑':'向下滑';hint.dataset.en=p>.84?'Keep scrolling':'Scroll down';hint.textContent=document.documentElement.lang==='en'?hint.dataset.en:hint.dataset.zh;
+dirty=true}
+
+window.restoreScene=()=>{size();update()};
+onresize=()=>{size();update()};addEventListener('scroll',update);scene.onpointermove=e=>target=(e.clientX/w-.5)*2;scene.onpointerleave=()=>target=0;
+function label(){pause.textContent=still?'▷':'Ⅱ';pause.setAttribute('aria-label',still?'Play motion':'Pause motion')}
+pause.onclick=()=>{still=!still;dirty=true;if(still)ignition=3;label()};label();size();update();
+function loop(now){requestAnimationFrame(loop);if(main.hidden||document.hidden||scrollY>scene.offsetHeight||(!dirty&&(still||now-last<32)))return;
+dirty=false;if(!still)t+=Math.min(.05,(now-last)/1000);last=now;if(!still)wind+=(target-wind)*.095;
+ignition=Math.max(ignition,t,p*3);
+const time=ignition,lit=ease((time-.16)/.73),flash=Math.exp(-((time-.43)**2)/.019);
+if(lastLine.style.opacity!=='1'){
+ firstLine.style.opacity=ease((time-.25)/.85);
+ lastLine.style.opacity=ease((time-.78)/.85);
+}
+g.clearRect(0,0,w,h);g.globalCompositeOperation='lighter';
+let mobile=w<=700,u=p*p*(3-2*p),s=(mobile?218:h*.59)*(1-u)+h*.96*u,X=w*((mobile?.55:.724)*(1-u)+.5*u),Y=(mobile?262:h*.65)*(1-u)+h*.79*u;
+g.save();g.globalAlpha=1-u;g.globalCompositeOperation='source-over';g.translate(X,Y-4);g.rotate(.39);let L=w*.72,R=mobile?4:6;
+let wood=g.createLinearGradient(0,-R,0,R);['#ffe2a6','#c98c4e','#79502e','#452411','#1d110c'].forEach((v,i)=>wood.addColorStop(i/4,v));g.fillStyle=wood;g.fillRect(0,-R,L,R*2);
+let char=g.createLinearGradient(0,0,L*.47,0);['#1f0800','#331209','#bd663639','#100e0d'].forEach((v,i)=>char.addColorStop(i/3,v));g.fillStyle=char;g.fillRect(0,-R,L,R*2);g.fillStyle='#100e0d';g.fillRect(L*.47,-R,L,R*2);
+g.fillStyle='#661909';g.beginPath();g.ellipse(0,0,R*2.6,R*1.55,0,0,7);g.fill();g.restore();
+function glow(x,y,r,col){let grad=g.createRadialGradient(x,y,0,x,y,r);grad.addColorStop(0,col);grad.addColorStop(.36,'#e837001c');grad.addColorStop(1,'#d3230000');g.fillStyle=grad;g.fillRect(x-r,y-r,2*r,2*r)}
+s*=lit*(1+.18*Math.sin(lit*Math.PI));
+if(flash>.001){g.globalAlpha=flash;glow(X,Y-6,115,'#ffbb55ee');glow(X,Y-4,28,'#fffbe4ff')}
+if(!lit){g.globalAlpha=1;return}
+g.globalAlpha=lit;
+glow(X,Y-s*.16,s*.83,'#ff53004a');
+for(let j=0;j<H;j++){let y=1-j/H;let b=Math.sin(y*8-t*3)*.065*y+wind*y*.45;
+for(let i=0;i<W;i++){let x=(i/W-.5)*1.35-b,q=y*5-t*2.3;
+let z=N(x*4+20,q),m=N(x*9+z*2,q*1.8),d=N(x*19+m*2,q*3.3);
+let u=x+(z-.5)*(.13+y*.57)+(m-.5)*(.03+y*.26)+(d-.5)*.045;
+let v=1-Math.abs(u)*4.2-y*1.35-.65*Math.exp(-y*15)+(m-.5)*.54+(d-.5)*.28+(z-.5)*.38;
+v=Math.max(0,v)*Math.min(1,y*24)*Math.max(0,1-Math.abs(x)*1.42);let k=(j*W+i)*4;
+a[k]=v*640;a[k+1]=v*v*555;a[k+2]=v*v*v*385;a[k+3]=Math.min(255,v*870)}}
+ctx.putImageData(im,0,0);g.drawImage(f,X-s*.34,Y-s,s*.68,s);glow(X,Y-s*.09,s*.29,'#ff8e0088');
+for(let [l,r,k,b,e,o] of sparks){let age=(l+t*(.05+.13*k))%1,near=o<.55;
+let x=near?X+(r-.5)*s*(.1+age*(.95+.65*p))+s*age*wind*.55+Math.sin(age*9+b*30)*s*.085*age:X+(r-.5)*s*(1.4+.55*p)+Math.sin(t*.5+l*50)*36;
+let y=near?Y-age*s*1.65:Y-age*s,len=(1+e**6*5)*(1+p);
+g.strokeStyle='rgba(255,'+(65+110*b)+',29,'+Math.sin(age*3.14)*(.25+.74*e)+')';g.lineWidth=.5+e**5*2;g.beginPath();g.moveTo(x,y);g.lineTo(x+len*((near?r-.5:.35)+wind*.4),y-len);g.stroke();if(e>.89)glow(x,y,10,'#ff570044')}
+}
+requestAnimationFrame(loop)
+})()
+</script>
+
+<style>
+.choose{display:flex;justify-content:center;gap:28px;align-items:center;margin-top:32px;pointer-events:auto;font-weight:bold}.choose .btn{text-shadow:none}
+.flow section{padding:clamp(54px,7vw,108px) 8vw;scroll-margin-top:72px}
+.flow h2{font:600 clamp(32px,4vw,65px)/1.25 Georgia,"Songti TC",serif;letter-spacing:0;margin:15px 0 26px}
+.flow small{color:#ef9561;letter-spacing:1px}.flow p{color:#e2d8cf;font-size:17px}.flow a:not(.btn){color:#ffae77}.flow a:hover{text-decoration:underline}
+#projects,#portfolio,#contact{background:#191614}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center;margin-top:35px}
+.feature img{width:auto;max-width:100%;height:auto;max-height:min(68svh,560px);object-fit:contain;justify-self:center;display:block}
+.feature:nth-of-type(2) img{order:2}
+h3{font:600 clamp(21px,2.5vw,42px) Georgia,serif;margin:12px 0}
+
+#stats{padding-top:126px}.metrics,.films{display:flex;gap:4vw;flex-wrap:wrap;margin:28px 0}
+.metrics b{font:italic bold clamp(30px,4vw,64px) Georgia,serif;display:block}.metrics div{border-top:1px solid #75503c;padding-top:15px;flex:1;min-width:120px}
+.films figure{margin:0;width:min(34%,300px)}video{width:100%;aspect-ratio:9/16;display:block;background:black;margin-bottom:12px}
+#portfolio .grid{margin-top:22px}.flow .link{font-size:clamp(19px,3vw,40px)}
+.flow .btn{margin:8px 12px 8px 0}.subnav{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
+#services h3{border-top:1px solid #ffffff36;padding-top:22px;margin-top:30px}
+#draft{width:100%;max-width:560px;display:block;font:inherit;line-height:1.55;background:#100e0d;color:#eee;border:1px solid #716151;padding:14px}
+footer{flex-wrap:wrap}footer i{color:#ffab76}
+@media(max-width:700px){.feature{grid-template-columns:1fr;gap:12px}.feature:nth-of-type(2) img{order:0}.feature img{max-height:60svh}.films figure{width:100%}.films video{max-height:62svh}.flow section{padding-inline:6vw}.flow p{font-size:16px}.metrics{gap:15px}.metrics div{min-width:0;font-size:13px}.metrics div:first-child{flex:1.4}.metrics b{font-size:clamp(20px,6vw,30px);margin-bottom:6px}.choose{gap:18px}.flow .grid button{font-size:13px}}
+#about h2{margin-bottom:8px}
+#about .profileline{margin:0 0 24px;font-size:15px;color:#cbbbad;text-wrap:balance}
+#about .storycopy strong{font-weight:700;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px;color:#fff3df}
+@media(max-width:450px){#about .profileline{font-size:14px}}
+#projects .feature{position:relative}
+#projects .feature a::after{content:"";position:absolute;inset:0;z-index:1;cursor:pointer}
+#projects .feature a:focus-visible::after{outline:2px solid #ff9759;outline-offset:5px}
+#projects .feature:hover h3,#projects .feature:focus-within h3{color:#ffae77}
+#projects .feature:hover a{text-decoration:underline;text-underline-offset:4px}
+#projects,#portfolio{padding-inline:6vw}
+.flow .reelwall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px);max-width:1200px;margin:32px auto 0}
+.reelwall .feature,.reelwall figure,.reelwall .cover{display:flex;flex-direction:column;align-items:stretch;gap:0;width:auto;min-width:0;margin:0;background:#292320;border:1px solid #483932;border-radius:14px;padding:10px;text-align:left;overflow-wrap:anywhere}
+.reelwall .feature:nth-of-type(2) img{order:0}
+.reelwall img,.reelwall video{display:block;width:100%;height:auto;max-height:none;aspect-ratio:9/16;object-fit:contain;background:#110e0c;border-radius:9px;margin:0}
+.reelwall .feature div,.reelwall figcaption,.reelwall .cover span{padding:14px 7px 8px}
+.reelwall .feature div{flex:1;display:flex;flex-direction:column}
+.reelwall h3,.reelwall figcaption,.reelwall .cover span{font:700 clamp(18px,1.65vw,25px)/1.25 Arial,"PingFang HK",sans-serif;margin:0}
+.reelwall .feature p,.reelwall small{display:block;font:400 16px/1.45 Arial,sans-serif;color:#dbcabe;letter-spacing:0;margin:9px 0}
+.reelwall small{color:#ffae77;margin-bottom:0}
+.reelwall .feature a{margin-top:auto;font-size:clamp(13px,1.3vw,17px)}
+.reelwall .feature:hover,.reelwall .cover:hover{border-color:#f89962}
+@media(max-width:760px){
+.flow .reelwall{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+.reelwall .feature,.reelwall figure,.reelwall .cover{padding:5px;border-radius:10px}
+.reelwall .feature div,.reelwall figcaption,.reelwall .cover span{padding:10px 3px 6px}
+.reelwall h3,.reelwall figcaption,.reelwall .cover span{font-size:clamp(14px,4.1vw,19px)}
+.reelwall .feature p,.reelwall small{font-size:13px}
+.reelwall .feature a{font-size:12px}
+}
+</style>
+<div class="flow" id="personal">
+<section id="about"><small>01　/　MY STORY</small><h2 data-en="Hi, I’m Oscar.">我係 Oscar。</h2>
+<p class="profileline" data-en="Hong Kong · AI video creator · Insurance professional">香港人　·　AI 短片創作者　·　正職做保險</p>
+<p class="storycopy" data-en="My favourite anime is <strong>My Hero Academia</strong>. Even after all those years, <strong>Endeavor</strong> never gave up on becoming number one.<br>It got me thinking. I’ve spent the last few years just getting by. How much longer am I going to wait before I chase my dream?">我最鍾意嘅動漫係《<strong>我的英雄學院</strong>》。見<strong>奮進人</strong>追咗咁多年都未放棄做第一。<br>我喺度諗，呢幾年過得一日得一日，要等到幾時先肯去追夢？</p>
+</section>
+<style>
+#projects .channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1100px;margin:auto}
+.channels h3{font:600 clamp(15px,1.6vw,23px) Arial,sans-serif;margin:0 0 16px}
+.pair{display:grid;gap:20px}
+#projects .clip{display:block;border:1px solid #493930;padding:8px 8px 14px;border-radius:12px;background:#292320;color:#fff0dc}
+.clip .plays{display:block;color:#ffaa70;font-size:15px;font-weight:700;margin:9px 5px 0}.clip img{aspect-ratio:9/16;object-fit:contain;background:#100e0d;display:block;width:100%;height:auto;border-radius:6px;margin-bottom:12px}
+.clip b{display:flex;justify-content:space-between;gap:5px;padding:0 5px;line-height:1.4}
+.clip b:after{content:'↗';color:#ff995d}
+#projects .clip:hover,#projects .clip:focus-visible{border-color:#ff995d;text-decoration:none;color:#ffab70}
+#projects .stamp{font-size:13px;color:#b6a89d}
+@media(max-width:760px){#projects .channels{grid-template-columns:1fr;gap:32px}.pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.channels h3{font-size:18px;margin-bottom:10px}#projects .clip{padding:5px 5px 10px;font-size:14px}}
+
+#projects .channels{--gutter:clamp(40px,5vw,76px);gap:var(--gutter);margin-top:44px}
+.channels article{position:relative;min-width:0}
+.channels article+article::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--gutter) / -2);width:1px;background:#675044}
+.channels h3{margin-bottom:22px;overflow-wrap:anywhere}
+.channels .pair{row-gap:30px}
+@media(max-width:760px){
+ #projects .channels{--gutter:60px;margin-top:30px}
+ .channels article+article::before{top:-30px;left:0;bottom:auto;width:100%;height:1px}
+ .channels h3{margin-bottom:16px}
+ .channels .pair{column-gap:14px}
+}
+</style><style>
+#projects .reach{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:24px;border-bottom:1px solid #675044;padding-bottom:28px}
+#projects .reach h2{font-size:clamp(24px,3.3vw,54px);margin:16px 0}
+.reach h2 em{color:#ff995e}
+#projects .reach p{font-size:15px;margin:6px 0}
+.reach strong{color:#79d998}
+.reach button{display:grid;gap:8px;justify-items:center;color:#ffb080;font-size:13px}
+.reach img{width:180px;border-radius:15px}
+@media(max-width:720px){#projects .reach{display:block}.reach button{margin-top:14px;display:flex;gap:14px}.reach img{width:90px}#projects .reach h2{font-size:clamp(21px,6.2vw,32px)}}
+.metrics div:last-child{flex:1.55}@media(max-width:480px){.metrics div:last-child{flex-basis:100%}.reach button{align-items:center}}
+#proof img{width:clamp(250px,26vw,350px);height:auto}
+#proof{cursor:zoom-in}@media(min-width:961px){#proof{margin-right:clamp(36px,5vw,76px)}}
+#viewer:has(img[src$="insights.jpg"]){width:min(94vw,635px,74svh)}
+@media(max-width:720px){#proof{display:grid;margin:22px auto 0}#proof img{width:min(72vw,290px)}}
+</style><section id="projects"><div class="reach"><div><small data-en="02　/　INSTAGRAM REELS">02　/　INSTAGRAM 作品</small>
+<h2 data-en="Nearly <em>1 million views</em> in 90 days">90 日內近 <em>100 萬次觀看</em></h2>
+<p data-en="15 Sep – 13 Dec · 977,160 views">9 月 15 日至 12 月 13 日 · 977,160 次觀看</p>
+<p data-en="<strong>+156.6%</strong> vs 14 Sep">比 9 月 14 日增長 <strong>156.6%</strong></p></div>
+<button id="proof" aria-haspopup="dialog"><span class="proofcrop"><img src="media/insights.jpg" alt="Instagram Insights"></span><span data-en="View insights ↗">放大睇數據 ↗</span></button></div><div class="channels"><article><h3><a href="https://www.instagram.com/hokwan07/" target="_blank" rel="noopener noreferrer">@hokwan07 ↗</a></h3><div class="pair"><a class="clip" href="https://www.instagram.com/reel/DXv_vDyPtJz/" target="_blank" rel="noopener noreferrer"><img src="media/DXv_vDyPtJz.jpg" alt=""><b data-en="The people we work with">一齊拼搏嘅人</b><span class="plays" data-en="59.8K views">觀看數達 5.98萬</span></a><a class="clip" href="https://www.instagram.com/reel/DfolLn0zv08/" target="_blank" rel="noopener noreferrer"><img src="media/DfolLn0zv08.jpg" alt=""><b data-en="A Hong Kong parody">如果黃仁勳喺香港出軌</b><span class="plays" data-en="95.4K views">觀看數達 9.54萬</span></a></div></article><article><h3><a href="https://www.instagram.com/the.sanctuary_project/" target="_blank" rel="noopener noreferrer">@the.sanctuary_project ↗</a></h3><div class="pair"><a class="clip" href="https://www.instagram.com/reel/DcqVfFUTuNJ/" target="_blank" rel="noopener noreferrer"><img src="media/DcqVfFUTuNJ.jpg" alt=""><b data-en="What’s your dream?">你嘅夢想係咩？</b><span class="plays" data-en="2,133 views">觀看數達 2,133</span></a><a class="clip" href="https://www.instagram.com/reel/DebqmaMzkRf/" target="_blank" rel="noopener noreferrer"><img src="media/DebqmaMzkRf.jpg" alt=""><b data-en="Why keep training?">明知追唔上，仲練嚟做乜？</b><span class="plays" data-en="25.1K views">觀看數達 2.51萬</span></a></div></article><article><h3><a href="https://www.instagram.com/daddy.s_recording/" target="_blank" rel="noopener noreferrer">@daddy.s_recording ↗</a></h3><div class="pair"><a class="clip" href="https://www.instagram.com/reel/DgB_qZxh5BS/" target="_blank" rel="noopener noreferrer"><img src="media/DgB_qZxh5BS.jpg" alt=""><b data-en="Mum’s sweet and sour pork">媽咪嘅咕嚕肉</b><span class="plays" data-en="13.8K views">觀看數達 1.38萬</span></a><a class="clip" href="https://www.instagram.com/reel/Dftep0hBXyl/" target="_blank" rel="noopener noreferrer"><img src="media/Dftep0hBXyl.jpg" alt=""><b data-en="Losing to a bunny">輸咗俾兔仔</b><span class="plays" data-en="6,600 views">觀看數達 6,600</span></a></div></article></div><p class="stamp" data-en="Instagram views as of 14 Dec 2026.">觀看數據截至 2026 年 12 月 14 日，來源為 Instagram。</p></section><style>#social .link p{margin:8px 0 0;font:400 16px/1.6 Arial,"PingFang HK",sans-serif;color:#dbcfc5}#social .link:hover{text-decoration:none}#social .link:hover p{color:white}#social .link{overflow-wrap:anywhere}</style><section id="social"><small>03　/　INSTAGRAM</small><h2 data-en="Where to find me">喺 IG 搵我</h2>
+<a class="link" href="https://www.instagram.com/hokwan07/">@hokwan07 <span>↗</span><p data-en="This is my personal IG. I shoot videos with friends and make the occasional AI parody.">呢個係我自己個 IG。平時同班 friend 拍吓片，間中又用 AI 整吓惡搞片。</p></a>
+<a class="link" href="https://www.instagram.com/the.sanctuary_project/">@the.sanctuary_project <span>↗</span><p data-en="Tired of chasing your dream?<br>These shorts are here to keep that spark alive.">追夢追到攰，就嚟呢度歇一歇。<br>希望呢啲動漫短片幫你守住嗰團火。</p></a>
+<a class="link" href="https://www.instagram.com/daddy.s_recording/">@daddy.s_recording <span>↗</span><p data-en="I’ve always wanted a family of my own.<br>These films remind me what I’m working for.">我一直都想有個自己嘅家。<br>拍呢啲片，係提自己為咗咩而努力。</p></a>
+<a class="btn" href="#collab" data-en="Let’s collab ↗">商業合作 ↗</a></section>
+</div>
+<div id="collab" class="flow">
+
+<style>
+.proofcrop{display:block;overflow:hidden;position:relative;aspect-ratio:580/614;border-radius:7%/6.6%;width:100%}
+#proof .proofcrop{width:clamp(250px,26vw,350px)}
+#proof .proofcrop img,#viewer .proofcrop img{position:absolute;width:109.48%;height:auto;max-width:none;left:-5.69%;top:-5.21%;border-radius:0}
+#viewer .close{z-index:2}
+#services .offers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+#services .offers h3{margin:0;padding:16px 0 0;font-size:clamp(21px,2vw,28px)}
+#services .offers p{font-size:16px;line-height:1.6;margin:8px 0 0}
+@media(max-width:760px){#services .offers{grid-template-columns:1fr;gap:14px}#services .offers h3{padding-top:12px}#services .offers p{margin-top:4px;font-size:15px}}
+#services .process-title{border:0;padding:0;margin:36px 0 20px;font-size:clamp(28px,3vw,42px)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:0;list-style:none;margin:0 0 28px}
+.steps li{border-top:1px solid #806857;padding-top:16px;font-size:18px;font-weight:bold}
+.steps b{color:#ff9452;margin-right:10px;font:700 15px monospace}
+#services .steps p{font:400 15px/1.75 Arial,"PingFang HK",sans-serif;color:#dfd4c9;margin:9px 0 0}
+#services .ask{color:#ffa66c;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){#proof .proofcrop{width:min(72vw,290px)}}
+@media(max-width:550px){.steps{grid-template-columns:1fr}}
+</style><section id="services"><small>04　/　SERVICES</small><h2 data-en="Ways to collaborate">合作方式</h2>
+<div class="offers">
+<div><h3 data-en="Sponsored Reels">品牌推廣</h3><p data-en="I’ll tell your brand’s story through an everyday scene in a sponsored Reel on my IG.">用生活小劇場講你嘅品牌故事，拍成 Reel 喺我嘅 IG 出街。</p></div>
+<div><h3 data-en="AI video production">AI 短片製作</h3><p data-en="I’ll storyboard and produce an AI anime short for your own channels.">由分鏡到成片，為你嘅平台製作 AI 動漫短片。</p></div>
+<div><h3 data-en="Creative partnerships">創意聯乘</h3><p data-en="We’ll create original characters and build a series together.">同品牌或創作者一齊設計角色，拍成系列短劇。</p></div>
+</div>
+<h3 class="process-title" data-en="How it works">合作流程</h3><ol class="steps"><li><b>01</b><span data-en="Share your brief">傾吓需求</span><p data-en="Tell me about your product, audience, budget and launch date.">想推廣咩？想邊班人睇？有預算同出街日期，都可以一齊話我知。</p></li><li><b>02</b><span data-en="Agree on a concept">確認方向</span><p data-en="We’ll agree on a story outline or storyboard and a quote before production.">我會先俾你睇故事大綱或者分鏡，大家夾好方向同報價先開工。</p></li><li><b>03</b><span data-en="Review the draft">製作同校對</span><p data-en="I’ll send a first cut so we can check the product shots, brand name and captions.">我會俾你睇初稿，一齊對清楚產品畫面、品牌名同字幕。</p></li><li><b>04</b><span data-en="Deliver or publish">交片或發佈</span><p data-en="I’ll deliver the final files in the agreed format or post the Reel on schedule.">改好之後，我會按講好嘅格式交片，或者喺約好嘅日子出 Reel。</p></li></ol><a class="ask" href="#contact" data-en="Still figuring out the idea? Let’s talk ↓">未諗好拍咩？搵我傾吓先 ↓</a></section><style>
+#contact{background:radial-gradient(ellipse at 12% 100%,#522311,transparent 62%),#151110}
+.inquiry{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:5vw;max-width:1120px;margin:auto}
+#contact h2{font:900 clamp(48px,6vw,94px)/.98 Arial,sans-serif;letter-spacing:-.065em;margin:22px 0}
+#contact h2 span{color:#ff894d}
+#brief{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:clamp(16px,2.4vw,32px);border:1px solid #654737;background:#2c221df2;border-radius:16px}
+#brief>*{grid-column:1/-1}
+#brief label{display:grid;gap:7px;font:bold 15px/1.4 Arial,sans-serif}
+#brief label:nth-of-type(-n+2){grid-column:auto}
+#brief :is(input,select){background:#fff6e8;color:#211811;width:100%;min-width:0;border:0;border-radius:6px;padding:12px;font:400 16px Arial,sans-serif;height:46px}
+#brief p,#brief .btn{margin:0}
+#brief p{font-size:14px;line-height:1.6}
+#brief #status:empty{display:none}
+#brief #status{color:#ffb984}
+#brief #draft{margin:10px 0}
+@media(max-width:850px){.inquiry{grid-template-columns:1fr;gap:28px}}
+@media(max-width:540px){#brief label:nth-of-type(-n+2){grid-column:1/-1}#brief .btn{padding:12px 6px;font-size:15px}}
+</style>
+<section id="contact"><div class="inquiry"><div><small>05　/　CONTACT</small>
+<h2>Let’s shoot<br>together<span>.</span></h2>
+<p data-en="Got an idea for a Reel? Tell me about it.">有條片想一齊拍？直接 DM 我傾吓。</p>
+<a class="btn" id="instant" href="https://ig.me/m/hokwan07" target="_blank" rel="noopener noreferrer" data-en="DM me on Instagram ↗">去 IG 搵我 ↗</a>
+<a href="media/kit.html" target="_blank" data-en="Media kit ↗">合作簡介 ↗</a></div>
+<form id="brief">
+<p data-en="Leave a phone number or email so I can get back to you.">留低電話或者電郵，方便我覆你。</p>
+<label><span data-en="Phone">電話</span><input name="phone" type="tel" autocomplete="tel"></label>
+<label><span data-en="Email">電郵</span><input name="email" type="email" autocomplete="email"></label>
+<label><span data-en="Interested in (optional)">合作方式（選填）</span><select name="plan">
+<option value="" data-en="Still deciding">仲諗緊</option>
+<option data-en="Sponsored Reels">品牌推廣</option><option data-en="AI video production">AI 短片製作</option><option data-en="Creative partnerships">創意聯乘</option></select></label>
+<button class="btn" type="submit" aria-describedby="dmNote" data-en="Copy draft & open Instagram ↗">複製草稿並開啟 Instagram ↗</button>
+<p id="dmNote" data-en="Paste the draft in Instagram, review it and tap Send.">去到 IG 私訊，貼上草稿，睇啱再撳傳送。</p>
+<p id="status" role="status"></p>
+<div id="manual" hidden><textarea id="draft" aria-label="Instagram DM" rows="4" readonly></textarea><a href="https://ig.me/m/hokwan07" target="_blank" rel="noopener noreferrer" data-en="Open Instagram DM ↗">開啟 IG 私訊 ↗</a></div>
+</form></div></section></div>
+<style>footer .logo{font-size:clamp(17px,2vw,22px);text-shadow:none}
+@media(max-width:560px){footer{display:grid;grid-template-columns:1fr auto;gap:14px}footer i{grid-column:1/-1;grid-row:2;text-align:center}}</style>
+<footer><a href="#" class="logo" aria-label="HOKWAN07 ↑">HOKWAN<em>07</em></a><i>Keep the fire alive.</i><a href="#about" data-en="About Oscar">認識 Oscar</a></footer>
+<dialog id="viewer"><button class="close" onclick="viewer.close()" aria-label="Close">×</button><span class="proofcrop"><img id="big" alt=""></span><div id="caption"></div></dialog>
+<script>
+document.getElementById('proof').onclick=()=>{big.src='media/insights.jpg';caption.textContent=big.alt=en?'977,160 views · 15 Sep – 13 Dec':'977,160 次觀看 · 9 月 15 日至 12 月 13 日';viewer.showModal()};
+lang.onclick=()=>{en=1-en;document.documentElement.lang=en?'en':'zh-HK';lang.textContent=en?'中文':'EN';document.querySelectorAll('[data-en]').forEach(el=>{el.dataset.zh??=el.innerHTML;el.innerHTML=en?el.dataset.en:el.dataset.zh});fill()}
+
+let en=0;
+const briefForm=document.querySelector('#brief'),msg=document.querySelector('#status'),manualBox=document.querySelector('#manual'),draftBox=document.querySelector('#draft');
+function fill(){msg.textContent='';manualBox.hidden=true;draftBox.value=''}
+briefForm.oninput=fill;
+briefForm.onsubmit=async ev=>{
+ ev.preventDefault();
+ const f=briefForm.elements, phone=f.phone.value.trim(), email=f.email.value.trim(), plan=f.plan.value;
+ if(!phone&&!email){msg.textContent=en?'Enter a phone number or email.':'請填電話或者電郵。';f.phone.focus();return}
+ const text=(en?'Hi Oscar, I’d like to discuss '+(plan||'a collaboration')+'. Could you share your rates?':'Oscar 你好，想同你傾吓'+(plan||'合作')+'，方便俾個報價我嗎？')+'\n'+[phone,email].filter(Boolean).join(' / ');
+ draftBox.value=text;
+ try{
+ const writing=navigator.clipboard.writeText(text);
+ const tab=window.open('about:blank','_blank');
+ if(tab)tab.opener=null;
+ try{await writing}catch(error){tab?.close();throw error}
+ if(tab&&!tab.closed)tab.location.replace(document.querySelector('#instant').href);
+ else manualBox.hidden=false;
+ msg.textContent=en?'Copied. Paste in Instagram to send.':'已複製，去 IG 貼上再傳送。';
+ }catch{manualBox.hidden=false;msg.textContent=en?'Please copy this draft manually.':'請手動複製下面嘅草稿。';draftBox.select()}
+};
+function route(){
+ const alias={stats:'services',dreams:'social',work:'projects',portfolio:'projects'}[location.hash.slice(1)];
+ if(typeof alias==='string'){history.replaceState(null,'','#'+alias);document.getElementById(alias).scrollIntoView()}
+}
+const tabs=[...document.querySelectorAll('#bar a')];
+function trackSection(){
+ const limit=document.querySelector('#bar').getBoundingClientRect().bottom+65;
+ const passed=id=>document.getElementById(id).getBoundingClientRect().top<=limit;
+ const end=scrollY+innerHeight>=document.documentElement.scrollHeight-2;
+ const current=end||passed('contact')?5:passed('collab')?4:passed('social')?3:passed('projects')?2:passed('about')?1:0;
+ tabs.forEach((tab,i)=>{if(i===current)tab.setAttribute('aria-current','location');else tab.removeAttribute('aria-current')});
+}
+addEventListener('scroll',trackSection,{passive:true});addEventListener('resize',trackSection);
+addEventListener('hashchange',()=>{route();trackSection()});
+fill();route();trackSection()
+</script></html>
